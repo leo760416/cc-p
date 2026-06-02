@@ -1,0 +1,21 @@
+# Obsidian config (don't sync)
+.vault/
+vault/.obsidian/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Credentials (never commit)
+feishu-bot/.env
+feishu-bot/credentials.json
+
+# Logs
+*.log
+
+# Node dependencies
+feishu-bot/node_modules/
+
+# Python
+__pycache__/
+*.pyc

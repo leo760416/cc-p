@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan: Claude Code + Obsidian 产品经理工作台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f0f2f5;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            padding: 48px 40px;
+        }
+        h1 {
+            font-size: 2.2em;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .header-sub {
+            font-size: 1.1em;
+            opacity: 0.85;
+            margin-bottom: 20px;
+        }
+        .meta {
+            display: flex;
+            gap: 24px;
+            font-size: 0.88em;
+            opacity: 0.75;
+        }
+        .meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .meta span::before {
+            content: "●";
+            font-size: 0.6em;
+        }
+        .content {
+            padding: 40px;
+        }
+        h2 {
+            color: #1a1a2e;
+            font-size: 1.3em;
+            margin: 40px 0 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e8e8e8;
+        }
+        h2:first-of-type {
+            margin-top: 0;
+        }
+        h3 {
+            color: #0f3460;
+            font-size: 1.05em;
+            margin: 28px 0 14px;
+        }
+        .summary-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e8f0f5 100%);
+            padding: 24px;
+            border-radius: 10px;
+            margin-bottom: 28px;
+            border-left: 4px solid #0f3460;
+        }
+        .summary-box p {
+            color: #444;
+            font-size: 1.02em;
+        }
+        .capability-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .capability-card {
+            background: #fafbfc;
+            border: 1px solid #e8e8e8;
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .capability-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .capability-card h4 {
+            color: #0f3460;
+            font-size: 1em;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .capability-card h4::before {
+            content: "✓";
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .capability-card p {
+            font-size: 0.9em;
+            color: #666;
+        }
+        .phase {
+            margin: 28px 0;
+            padding: 24px;
+            background: #fafbfc;
+            border-radius: 12px;
+            border: 1px solid #e8e8e8;
+        }
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .phase-badge {
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        .phase h3 {
+            color: #1a1a2e;
+            margin: 0;
+            font-size: 1.1em;
+        }
+        .phase-duration {
+            margin-left: auto;
+            font-size: 0.85em;
+            color: #888;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+        th, td {
+            text-align: left;
+            padding: 14px 16px;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background: #f5f7fa;
+            font-weight: 600;
+            color: #444;
+            font-size: 0.9em;
+        }
+        tr:hover {
+            background: #fafbfc;
+        }
+        .task-id {
+            display: inline-block;
+            background: #e8f0f5;
+            color: #0f3460;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: "SF Mono", Consolas, monospace;
+            font-size: 0.88em;
+        }
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-size: 0.85em;
+            margin: 16px 0;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+        .risk-high { color: #e53935; font-weight: 600; }
+        .risk-medium { color: #fb8c00; font-weight: 600; }
+        .risk-low { color: #27ae60; font-weight: 600; }
+        .alt-box {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .alt-box h4 {
+            color: #d68910;
+            margin-bottom: 12px;
+            font-size: 0.95em;
+        }
+        .alt-box table {
+            margin: 0;
+        }
+        .alt-box th {
+            background: #fff3cd;
+        }
+        .obsidian-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e8f4fd 100%);
+            border: 1px solid #b8daff;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+        .obsidian-section h3 {
+            color: #0f3460;
+            margin-top: 0;
+        }
+        .folder-tree {
+            font-family: "SF Mono", Consolas, monospace;
+            font-size: 0.88em;
+            background: #fafbfc;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e8e8e8;
+            line-height: 1.8;
+        }
+        .next-steps {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e8f4fd 100%);
+            padding: 24px;
+            border-radius: 10px;
+            margin: 24px 0;
+        }
+        .next-steps h4 {
+            color: #0f3460;
+            margin-bottom: 12px;
+        }
+        .next-steps ol {
+            padding-left: 24px;
+        }
+        .next-steps li {
+            padding: 6px 0;
+            color: #444;
+        }
+        .checkbox-list {
+            list-style: none;
+        }
+        .checkbox-list li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .checkbox-list li:last-child {
+            border-bottom: none;
+        }
+        .checkbox-list li::before {
+            content: "☐";
+            font-size: 1.2em;
+            color: #0f3460;
+        }
+        footer {
+            background: #fafbfc;
+            padding: 24px 40px;
+            text-align: center;
+            color: #888;
+            font-size: 0.85em;
+            border-top: 1px solid #e8e8e8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Claude Code + Obsidian 产品经理工作台</h1>
+            <div class="header-sub">小家电研发团队个人效率工具集成方案</div>
+            <div class="meta">
+                <span>Source: 提示词.txt</span>
+                <span>Created: 2026-06-02</span>
+                <span>Complexity: Medium</span>
+            </div>
+        </header>
+
+        <div class="content">
+            <h2>Summary</h2>
+            <div class="summary-box">
+                <p>为产品经理、研发工程师、研发部负责人构建基于 Claude Code + Obsidian 的个人工作台。核心能力：飞书机器人交互、知识库管理、审图辅助、股票分析。采用 Obsidian 作为本地知识库（支持Git同步），GitHub可用但网络不稳定需做离线备份。</p>
+            </div>
+
+            <h2>核心能力</h2>
+            <div class="capability-grid">
+                <div class="capability-card">
+                    <h4>飞书机器人</h4>
+                    <p>集成到飞书，作为项目经理角色响应需求、任务跟踪、会议纪要</p>
+                </div>
+                <div class="capability-card">
+                    <h4>Obsidian 知识库</h4>
+                    <p>本地笔记管理，支持双向链接、标签检索、Git自动同步</p>
+                </div>
+                <div class="capability-card">
+                    <h4>审图辅助</h4>
+                    <p>配合Creo Parametric，提取STEP/IGES尺寸信息，建立设计规范库</p>
+                </div>
+                <div class="capability-card">
+                    <h4>股票分析</h4>
+                    <p>本地LLM + AKShare/Tushare，辅助投资决策分析</p>
+                </div>
+                <div class="capability-card">
+                    <h4>需求管理</h4>
+                    <p>结构化需求文档、优先级排序、迭代规划</p>
+                </div>
+                <div class="capability-card">
+                    <h4>PRD/会议纪要</h4>
+                    <p>模板化文档生成，自动归档到知识库</p>
+                </div>
+            </div>
+
+            <h2>Constraints</h2>
+            <table>
+                <tr><th>约束</th><th>说明</th></tr>
+                <tr><td>网络状况</td><td>GitHub 可访问但不稳定，需离线备份策略</td></tr>
+                <tr><td>工作环境</td><td>飞书办公、Creo Parametric、Windows</td></tr>
+                <tr><td>产品类型</td><td>咖啡机、果蔬净化器</td></tr>
+            </table>
+
+            <h2>Obsidian 知识库结构</h2>
+            <div class="obsidian-section">
+                <h3>📁 vault/ — Obsidian 仓库根目录</h3>
+                <div class="folder-tree">
+<span class="folder">📁 00-Inbox/                   # 收集箱：随手记、灵感</span>
+<span class="folder">├── 📁 01-Projects/             # 项目文件夹</span>
+<span class="folder">│   ├── 📁 咖啡机项目/</span>
+<span class="folder">│   └── 📁 果蔬净化器项目/</span>
+<span class="folder">├── 📁 02-Products/             # 产品知识库</span>
+<span class="folder">│   ├── 📁 咖啡机/</span>
+<span class="folder">│   │   ├── 📄 规格书/</span>
+<span class="folder">│   │   ├── 📄 设计规范/</span>
+<span class="folder">│   │   └── 📄 竞品分析/</span>
+<span class="folder">│   └── 📁 果蔬净化器/</span>
+<span class="folder">├── 📁 03-Research/             # 研发技术库</span>
+<span class="folder">│   ├── 📁 Creo技巧/</span>
+<span class="folder">│   ├── 📁 材料工艺/</span>
+<span class="folder">│   └── 📁 供应链/</span>
+<span class="folder">├── 📁 04-Stock/               # 股票分析</span>
+<span class="folder">├── 📁 05-Templates/           # 模板库</span>
+<span class="folder">│   ├── 📄 PRD模板.md</span>
+<span class="folder">│   ├── 📄 会议纪要模板.md</span>
+<span class="folder">│   └── 📄 需求卡片模板.md</span>
+<span class="folder">├── 📁 06-Daily/               # 每日记录</span>
+<span class="folder">└── 📄 .obsidian/              # Obsidian 配置（Git忽略）</span>
+                </div>
+            </div>
+
+            <h2>Phases</h2>
+
+            <div class="phase">
+                <div class="phase-header">
+                    <span class="phase-badge">Phase 1</span>
+                    <h3>本地环境搭建</h3>
+                    <span class="phase-duration">预计1-2天</span>
+                </div>
+                <table>
+                    <tr><th>Task</th><th>Action</th><th>Description</th></tr>
+                    <tr><td><span class="task-id">1.1</span></td><td>安装 Claude Code</td><td>从 claude.ai/code 下载 Windows 版</td></tr>
+                    <tr><td><span class="task-id">1.2</span></td><td>安装 Obsidian</td><td>从 obsidian.md 下载，配置本地仓库</td></tr>
+                    <tr><td><span class="task-id">1.3</span></td><td>配置 Git 同步</td><td>设置 Gitee 镜像（GitHub不稳定时备用）</td></tr>
+                    <tr><td><span class="task-id">1.4</span></td><td>初始化目录结构</td><td>按上述 Obsidian 结构创建文件夹</td></tr>
+                </table>
+            </div>
+
+            <div class="phase">
+                <div class="phase-header">
+                    <span class="phase-badge">Phase 2</span>
+                    <h3>飞书机器人集成</h3>
+                    <span class="phase-duration">预计3-5天</span>
+                </div>
+                <table>
+                    <tr><th>Task</th><th>Action</th><th>Description</th></tr>
+                    <tr><td><span class="task-id">2.1</span></td><td>申请飞书应用</td><td>飞书开放平台创建自建应用</td></tr>
+                    <tr><td><span class="task-id">2.2</span></td><td>配置Webhook</td><td>消息接收与响应回调</td></tr>
+                    <tr><td><span class="task-id">2.3</span></td><td>开发交互Bot</td><td>需求查询、任务状态、会议纪要</td></tr>
+                </table>
+            </div>
+
+            <div class="phase">
+                <div class="phase-header">
+                    <span class="phase-badge">Phase 3</span>
+                    <h3>Obsidian 工作流</h3>
+                    <span class="phase-duration">预计2-3天</span>
+                </div>
+                <table>
+                    <tr><th>Task</th><th>Action</th><th>Description</th></tr>
+                    <tr><td><span class="task-id">3.1</span></td><td>配置 Templater 插件</td><td>自动化文档创建</td></tr>
+                    <tr><td><span class="task-id">3.2</span></td><td>配置 Git 插件</td><td>自动提交/推送（设置定时+手动）</td></tr>
+                    <tr><td><span class="task-id">3.3</span></td><td>配置 Dataview</td><td>知识库索引与检索</td></tr>
+                    <tr><td><span class="task-id">3.4</span></td><td>创建模板库</td><td>PRD、会议纪要、需求卡片</td></tr>
+                </table>
+            </div>
+
+            <div class="phase">
+                <div class="phase-header">
+                    <span class="phase-badge">Phase 4</span>
+                    <h3>Creo 审图辅助</h3>
+                    <span class="phase-duration">待定</span>
+                </div>
+                <table>
+                    <tr><th>Task</th><th>Action</th><th>Description</th></tr>
+                    <tr><td><span class="task-id">4.1</span></td><td>研究Creo API</td><td>Parametric Toolkit</td></tr>
+                    <tr><td><span class="task-id">4.2</span></td><td>文件格式转换</td><td>STEP/IGES 提取</td></tr>
+                    <tr><td><span class="task-id">4.3</span></td><td>设计规范库</td><td>尺寸/公差/材料</td></tr>
+                </table>
+            </div>
+
+            <div class="phase">
+                <div class="phase-header">
+                    <span class="phase-badge">Phase 5</span>
+                    <h3>股票分析工具</h3>
+                    <span class="phase-duration">可选</span>
+                </div>
+                <table>
+                    <tr><th>Task</th><th>Action</th><th>Description</th></tr>
+                    <tr><td><span class="task-id">5.1</span></td><td>部署本地LLM</td><td>Ollama + 通义/GLM</td></tr>
+                    <tr><td><span class="task-id">5.2</span></td><td>行情数据</td><td>AKShare / Tushare</td></tr>
+                </table>
+            </div>
+
+            <h2>网络不稳定应对策略</h2>
+            <div class="alt-box">
+                <h4>GitHub + Gitee 双仓库策略</h4>
+                <table>
+                    <tr><th>场景</th><th>GitHub</th><th>Gitee（备用）</th></tr>
+                    <tr><td>正常状态</td><td>主仓库，日常同步</td><td>自动同步镜像</td></tr>
+                    <tr><td>GitHub 抽风</td><td>暂停推送</td><td>切到 Gitee 主推送</td></tr>
+                    <tr><td>恢复后</td><td>手动合并</td><td>手动合并</td></tr>
+                </table>
+            </div>
+
+            <h2>技术栈</h2>
+            <table>
+                <tr><th>类别</th><th>工具</th><th>说明</th></tr>
+                <tr><td>本地LLM</td><td>Ollama</td><td>通义2.5/GLM4 等</td></tr>
+                <tr><td>知识库</td><td>Obsidian</td><td>本地 + Git 同步</td></tr>
+                <tr><td>数据获取</td><td>AKShare/Tushare</td><td>国内股票数据</td></tr>
+                <tr><td>飞书集成</td><td>飞书SDK</td><td>企业自建应用</td></tr>
+                <tr><td>版本控制</td><td>GitHub + Gitee</td><td>双仓库策略</td></tr>
+            </table>
+
+            <h2>Project Structure</h2>
+            <pre><code>D:\project\cc-p\
+├── .claude/
+│   ├── plans/          # 本计划文档
+│   ├── rules/          # ECC规则集
+│   └── agents/         # 自定义代理
+├── feishu-bot/         # 飞书机器人
+├── creo-tools/         # Creo辅助工具
+├── vault/              # Obsidian 知识库
+│   ├── 00-Inbox/
+│   ├── 01-Projects/
+│   ├── 02-Products/
+│   ├── 03-Research/
+│   ├── 04-Stock/
+│   ├── 05-Templates/
+│   └── 06-Daily/
+└── docs/               # 项目文档</code></pre>
+
+            <h2>Risks</h2>
+            <table>
+                <tr><th>Risk</th><th>Likelihood</th><th>Mitigation</th></tr>
+                <tr><td>GitHub 网络不稳定</td><td class="risk-high">HIGH</td><td>Gitee镜像 + 本地备份</td></tr>
+                <tr><td>飞书权限申请</td><td class="risk-medium">MEDIUM</td><td>联系管理员提前申请</td></tr>
+                <tr><td>Creo API 复杂度</td><td class="risk-high">HIGH</td><td>聚焦输出格式分析</td></tr>
+            </table>
+
+            <h2>Validation</h2>
+            <pre><code># 验证 Claude Code
+claude --version
+
+# 验证 Obsidian
+obsidian --version
+
+# 验证 Git 状态
+git status
+
+# 验证目录结构
+ls -la D:/project/cc-p/vault/</code></pre>
+
+            <h2>Next Steps</h2>
+            <div class="next-steps">
+                <h4>确认以下事项后开始 Phase 1：</h4>
+                <ol>
+                    <li>Obsidian 是否已安装？如未安装，从 https://obsidian.md 下载</li>
+                    <li>GitHub 账号是否可用？确认后可配置双仓库策略</li>
+                    <li>飞书应用权限是否已申请？</li>
+                    <li>Phase 4 (Creo) 优先级：是否需要？</li>
+                </ol>
+            </div>
+
+            <h2>Acceptance</h2>
+            <ul class="checkbox-list">
+                <li>Claude Code CLI 可正常运行</li>
+                <li>Obsidian 知识库目录结构已创建</li>
+                <li>Git 双仓库已配置（GitHub + Gitee）</li>
+                <li>至少完成一个模板文档创建</li>
+            </ul>
+        </div>
+
+        <footer>
+            Generated by Claude Code · Plan v2.0
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan: Claude Code 工作流集成方案</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+        }
+        h1 {
+            font-size: 2em;
+            margin-bottom: 16px;
+        }
+        .meta {
+            display: flex;
+            gap: 24px;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        .meta span {
+            display: flex;
+            align-items: center;
+        }
+        .meta span::before {
+            content: "•";
+            margin-right: 8px;
+        }
+        .content {
+            padding: 40px;
+        }
+        h2 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin: 32px 0 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        h2:first-of-type {
+            margin-top: 0;
+        }
+        h3 {
+            color: #444;
+            font-size: 1.1em;
+            margin: 24px 0 12px;
+        }
+        .summary {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            border-left: 4px solid #667eea;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px 16px;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #555;
+        }
+        tr:hover {
+            background: #fafafa;
+        }
+        .phase {
+            margin: 24px 0;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 8px;
+        }
+        .phase h3 {
+            color: #764ba2;
+            margin-top: 0;
+        }
+        .phase table {
+            margin: 0;
+        }
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: "SF Mono", Consolas, monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.85em;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+        .risk-high { color: #e53935; }
+        .risk-medium { color: #fb8c00; }
+        .risk-low { color: #43a047; }
+        .checkbox-list {
+            list-style: none;
+        }
+        .checkbox-list li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .checkbox-list li::before {
+            content: "☐";
+            font-size: 1.2em;
+        }
+        .next-steps {
+            background: linear-gradient(135deg, #667eea11 0%, #764ba211 100%);
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .next-steps ol {
+            padding-left: 24px;
+        }
+        .next-steps li {
+            padding: 6px 0;
+        }
+        footer {
+            background: #fafafa;
+            padding: 20px 40px;
+            text-align: center;
+            color: #888;
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Plan: Claude Code 工作流集成方案</h1>
+            <div class="meta">
+                <span>Source: 提示词.txt</span>
+                <span>Created: 2026-06-02</span>
+                <span>Complexity: Medium-High</span>
+            </div>
+        </header>
+
+        <div class="content">
+            <h2>Summary</h2>
+            <div class="summary">
+                将 Claude Code 集成到小家电研发工作流程，实现：飞书机器人项目经理、知识库管理、Creo审图辅助、股票分析功能。受限于无法魔法上网，需使用国内替代方案。
+            </div>
+
+            <h2>Constraints</h2>
+            <table>
+                <tr><th>约束</th><th>说明</th></tr>
+                <tr><td>网络限制</td><td>无法访问GitHub/HuggingFace等国际站点</td></tr>
+                <tr><td>工作环境</td><td>飞书办公、Creo Parametric、咖啡机/果蔬净化器产品</td></tr>
+            </table>
+
+            <h2>Phases</h2>
+
+            <div class="phase">
+                <h3>Phase 1: 本地环境搭建 (1-2天)</h3>
+                <table>
+                    <tr><th>Task</th><th>Action</th><th>Description</th></tr>
+                    <tr><td>1.1</td><td>安装 Claude Code CLI</td><td>访问 https://claude.ai/code 下载Windows版</td></tr>
+                    <tr><td>1.2</td><td>配置国内镜像源</td><td>设置npm/pip国内源 (清华/阿里云)</td></tr>
+                    <tr><td>1.3</td><td>初始化项目结构</td><td>在 <code>D:\project\cc-p</code> 建立标准目录</td></tr>
+                </table>
+            </div>
+
+            <div class="phase">
+                <h3>Phase 2: 飞书集成 (3-5天)</h3>
+                <table>
+                    <tr><th>Task</th><th>Action</th><th>Description</th></tr>
+                    <tr><td>2.1</td><td>申请飞书应用权限</td><td>在飞书开放平台创建自建应用</td></tr>
+                    <tr><td>2.2</td><td>配置Webhook</td><td>实现消息接收与响应</td></tr>
+                    <tr><td>2.3</td><td>开发飞书机器人</td><td>基于飞书SDK实现基础交互</td></tr>
+                </table>
+            </div>
+
+            <div class="phase">
+                <h3>Phase 3: 知识库建设 (2-3天)</h3>
+                <table>
+                    <tr><th>Task</th><th>Action</th><th>Description</th></tr>
+                    <tr><td>3.1</td><td>文档结构设计</td><td>按产品线/项目分类</td></tr>
+                    <tr><td>3.2</td><td>选择知识库方案</td><td>本地Markdown / Notion API / 飞书云文档</td></tr>
+                    <tr><td>3.3</td><td>向量检索配置</td><td>可选：ChromaDB/Milvus</td></tr>
+                </table>
+            </div>
+
+            <div class="phase">
+                <h3>Phase 4: Creo审图辅助 (待定)</h3>
+                <table>
+                    <tr><th>Task</th><th>Action</th><th>Description</th></tr>
+                    <tr><td>4.1</td><td>研究Creo API</td><td>探索 Parametric Toolkit</td></tr>
+                    <tr><td>4.2</td><td>文件格式转换</td><td>STEP/IGES → 分析用格式</td></tr>
+                    <tr><td>4.3</td><td>建立设计规范库</td><td>尺寸/公差/材料标准</td></tr>
+                </table>
+            </div>
+
+            <div class="phase">
+                <h3>Phase 5: 股票分析工具 (可选)</h3>
+                <table>
+                    <tr><th>Task</th><th>Action</th><th>Description</th></tr>
+                    <tr><td>5.1</td><td>部署本地LLM</td><td>使用 Ollama 运行开源模型</td></tr>
+                    <tr><td>5.2</td><td>行情数据接入</td><td>AKShare / Tushare</td></tr>
+                    <tr><td>5.3</td><td>分析报告生成</td><td>RAG + 本地财报数据</td></tr>
+                </table>
+            </div>
+
+            <h2>国内替代方案</h2>
+            <table>
+                <tr><th>需求</th><th>国际原方案</th><th>国内替代方案</th></tr>
+                <tr><td>LLM模型</td><td>OpenAI GPT</td><td>阿里通义/百度文心/智谱GLM (OpenAI兼容API)</td></tr>
+                <tr><td>代码搜索</td><td>GitHub</td><td>Gitee + 本地grep</td></tr>
+                <tr><td>开源模型</td><td>HuggingFace</td><td>ModelScope魔搭社区</td></tr>
+                <tr><td>知识库</td><td>Notion</td><td>飞书云文档API</td></tr>
+                <tr><td>部署工具</td><td>Docker Hub</td><td>阿里云镜像加速</td></tr>
+            </table>
+
+            <h2>Project Structure</h2>
+            <pre><code>D:\project\cc-p\
+├── .claude/
+│   ├── rules/          # ECC规则集
+│   ├── agents/         # 自定义代理
+│   └── plans/          # 本计划文档
+├── feishu-bot/         # 飞书机器人
+├── knowledge-base/      # 知识库
+├── creo-tools/          # Creo辅助工具
+├── stock-analysis/     # 股票分析
+└── docs/               # 项目文档</code></pre>
+
+            <h2>Risks</h2>
+            <table>
+                <tr><th>Risk</th><th>Likelihood</th><th>Mitigation</th></tr>
+                <tr><td>网络限制导致依赖安装失败</td><td class="risk-high">HIGH</td><td>提前配置国内镜像源</td></tr>
+                <tr><td>飞书企业权限限制</td><td class="risk-medium">MEDIUM</td><td>申请管理员开通应用权限</td></tr>
+                <tr><td>Creo API集成复杂</td><td class="risk-high">HIGH</td><td>聚焦输出格式分析，降低复杂度</td></tr>
+            </table>
+
+            <h2>Validation</h2>
+            <pre><code># 验证Claude Code安装
+claude --version
+
+# 验证项目结构
+ls -la D:/project/cc-p/
+
+# 验证Node.js可用性
+node --version
+npm --version</code></pre>
+
+            <h2>Next Steps</h2>
+            <div class="next-steps">
+                <ol>
+                    <li>确认 Phase 1 优先级，开始环境搭建</li>
+                    <li>反馈是否有飞书应用权限</li>
+                    <li>选择知识库方案 (飞书云文档 vs 本地Markdown)</li>
+                    <li>配置国内开发环境镜像</li>
+                </ol>
+            </div>
+
+            <h2>Acceptance</h2>
+            <ul class="checkbox-list">
+                <li>计划文档已输出到 <code>.claude/plans/claude-code-integration.plan.md</code></li>
+                <li>项目结构已建立</li>
+                <li>用户确认优先级和方案选择</li>
+            </ul>
+        </div>
+
+        <footer>
+            Generated by Claude Code Plan
+        </footer>
+    </div>
+</body>
+</html>

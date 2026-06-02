@@ -1,0 +1,20 @@
+{
+  "name": "feishu-bot",
+  "version": "1.0.0",
+  "description": "飞书机器人 - 产品经理助手",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@larksuiteoapi/node-sdk": "^1.66.1",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1"
+  }
+}

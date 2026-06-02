@@ -1,0 +1,39 @@
+我作为一个小家电的产品经理，研发工程师，研发部负责人，同时也买点股票。
+我们研发用的软件是Creo Parametric，我们目前主要做咖啡机、果蔬净化器，
+为了最大化应用Claude code 帮助我工作，
+例如：我们用飞书办公，是否让 Claude code 成为一个集成在飞书中的机器人项目经理；
+建立知识库，帮我审图，等。
+是否可以帮我从安装Claude code的开源项目开始（例如：
+everything-claude-code
+https://github.com/affaan-m/everything-claude-code
+
+claude-plugins-official（内含 claude-code-setup 插件）
+https://github.com/anthropics/claude-plugins-official
+
+CLI-Anything
+https://github.com/HKUDS/CLI-Anything
+
+daily_stock_analysis
+https://github.com/ZhuLinsen/daily_stock_analysis
+
+gstack
+https://github.com/garrytan/gstack
+
+superpowers
+https://github.com/obra/superpowers
+
+planning-with-files
+https://github.com/OthmanAdi/planning-with-files
+
+notebooklm-skill
+https://github.com/PleasePrompto/notebooklm-skill
+
+EasySpider
+https://github.com/NaiboWang/EasySpider
+
+agency-agents
+https://github.com/msitarzewski/agency-agents
+但不限于这些开源项目）
+具体规划一个可执行的方案
+另外我不能魔法上网。
+
