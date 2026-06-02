@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code + Obsidian 产品经理工作台 - 配置指南</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background: #f5f5f5;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            padding: 48px 40px;
+        }
+        h1 { font-size: 2em; margin-bottom: 12px; }
+        .subtitle { font-size: 1.1em; opacity: 0.85; }
+        .meta {
+            display: flex;
+            gap: 24px;
+            margin-top: 20px;
+            font-size: 0.88em;
+            opacity: 0.75;
+        }
+        .content { padding: 40px; }
+        h2 {
+            color: #1a1a2e;
+            font-size: 1.4em;
+            margin: 48px 0 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e8e8e8;
+        }
+        h2:first-of-type { margin-top: 0; }
+        h3 {
+            color: #0f3460;
+            font-size: 1.15em;
+            margin: 32px 0 16px;
+        }
+        .step {
+            background: #fafbfc;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .step-badge {
+            background: linear-gradient(135deg, #0f3460, #16213e);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9em;
+            flex-shrink: 0;
+        }
+        .step h4 {
+            color: #1a1a2e;
+            font-size: 1.05em;
+            margin: 0;
+        }
+        ol {
+            padding-left: 24px;
+            margin: 12px 0;
+        }
+        li { margin: 8px 0; }
+        a { color: #0f3460; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code {
+            background: #f0f0f0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: "SF Mono", Consolas, monospace;
+            font-size: 0.9em;
+        }
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 16px 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 0.88em;
+            margin: 12px 0;
+        }
+        pre code { background: none; padding: 0; color: inherit; }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+        .warning strong { color: #d68910; }
+        .info {
+            background: #e8f4fd;
+            border: 1px solid #b8daff;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+        .info strong { color: #0f3460; }
+        .status-list {
+            list-style: none;
+            padding: 0;
+        }
+        .status-list li {
+            padding: 12px 16px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .status-list li:last-child { border-bottom: none; }
+        .status-done { color: #27ae60; font-weight: 600; }
+        .status-pending { color: #fb8c00; font-weight: 600; }
+        footer {
+            background: #fafbfc;
+            padding: 24px 40px;
+            text-align: center;
+            color: #888;
+            font-size: 0.85em;
+            border-top: 1px solid #e8e8e8;
+        }
+        @media (max-width: 600px) {
+            header, .content { padding: 24px 20px; }
+            .meta { flex-direction: column; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>配置指南</h1>
+            <div class="subtitle">Claude Code + Obsidian 产品经理工作台</div>
+            <div class="meta">
+                <span>项目路径: D:\project\cc-p</span>
+                <span>日期: 2026-06-02</span>
+            </div>
+        </header>
+
+        <div class="content">
+            <h2>快速状态检查</h2>
+            <ul class="status-list">
+                <li><span class="status-done">✅</span> Phase 1-5 已完成</li>
+                <li><span class="status-done">✅</span> Git 已提交 (2 commits)</li>
+                <li><span class="status-done">✅</span> 飞书 Bot 服务可启动</li>
+                <li><span class="status-pending">⏳</span> GitHub/Gitee 推送</li>
+                <li><span class="status-pending">⏳</span> 飞书开放平台配置</li>
+                <li><span class="status-pending">⏳</span> Obsidian 插件安装</li>
+            </ul>
+
+            <h2>1. GitHub / Gitee 推送</h2>
+
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-badge">1</span>
+                    <h4>创建 GitHub 仓库</h4>
+                </div>
+                <ol>
+                    <li>打开 <a href="https://github.com" target="_blank">github.com</a> 并登录</li>
+                    <li>点击右上角 <strong>+</strong> → <strong>New repository</strong></li>
+                    <li>Repository name 填写 <code>cc-p</code></li>
+                    <li>点击 <strong>Create repository</strong></li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-badge">2</span>
+                    <h4>创建 Gitee 仓库</h4>
+                </div>
+                <ol>
+                    <li>打开 <a href="https://gitee.com" target="_blank">gitee.com</a> 并登录</li>
+                    <li>点击 <strong>+</strong> → <strong>新建仓库</strong></li>
+                    <li>仓库名称填写 <code>cc-p</code></li>
+                    <li>点击 <strong>创建</strong></li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-badge">3</span>
+                    <h4>绑定远程仓库并推送</h4>
+                </div>
+                <p>打开 <strong>命令提示符 (CMD)</strong> 或 <strong>PowerShell</strong>，执行：</p>
+                <pre><code>cd D:\project\cc-p
+
+:: 添加 GitHub 远程仓库 (把 YOUR_USERNAME 换成你的 GitHub 用户名)
+git remote add origin https://github.com/YOUR_USERNAME/cc-p.git
+
+:: 添加 Gitee 远程仓库 (把 YOUR_USERNAME 换成你的 Gitee 用户名)
+git remote add gitee https://gitee.com/YOUR_USERNAME/cc-p.git
+
+:: 推送到 GitHub
+git push -u origin master
+
+:: 推送到 Gitee (备用)
+git push gitee master</code></pre>
+                <div class="info">
+                    <strong>提示：</strong>如果 GitHub 连接不稳定，代码会先推到 Gitee，等 GitHub 恢复后再手动同步。
+                </div>
+            </div>
+
+            <h2>2. 飞书开放平台配置</h2>
+
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-badge">1</span>
+                    <h4>进入飞书开放平台</h4>
+                </div>
+                <ol>
+                    <li>打开 <a href="https://open.feishu.cn/app" target="_blank">open.feishu.cn/app</a></li>
+                    <li>找到你的应用 <code>cli_aa943c201d651cc0</code></li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-badge">2</span>
+                    <h4>配置事件订阅</h4>
+                </div>
+                <ol>
+                    <li>在应用详情页，点击 <strong>事件订阅</strong></li>
+                    <li>如果是<strong>本地开发测试</strong>，需要先做第3步内网穿透</li>
+                    <li>如果是<strong>服务器部署</strong>，直接填写：<code>http://你的服务器IP:3000/webhook/event</code></li>
+                    <li>在 <strong>事件配置</strong> 中添加：<code>im.message.receive_v1</code> (接收消息)</li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-badge">3</span>
+                    <h4>本地开发 - Ngrok 内网穿透</h4>
+                </div>
+                <p>如果本地开发，需要用 ngrok 把本地端口暴露到公网：</p>
+                <ol>
+                    <li>下载 ngrok: <a href="https://ngrok.com/download" target="_blank">ngrok.com/download</a></li>
+                    <li>解压后在命令提示符执行：
+                        <pre><code>:: 注册账号获取的 token
+ngrok config add-authtoken YOUR_TOKEN
+
+:: 启动穿透 (3000 是飞书机器人端口)
+ngrok http 3000</code></pre>
+                    </li>
+                    <li>ngrok 运行后会显示 <code>Forwarding: https://xxxx.ngrok.io</code></li>
+                    <li>复制 <code>https://xxxx.ngrok.io/webhook/event</code> 粘贴到飞书开放平台的请求网址 URL</li>
+                </ol>
+                <div class="warning">
+                    <strong>注意：</strong>ngrok 免费版每次重启会变换地址，需重新配置。付费版可固定域名。
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-badge">4</span>
+                    <h4>测试飞书机器人</h4>
+                </div>
+                <ol>
+                    <li>启动机器人服务：
+                        <pre><code>cd D:\project\cc-p\feishu-bot
+npm start</code></pre>
+                    </li>
+                    <li>在飞书群聊中添加机器人</li>
+                    <li>发送 <code>/帮助</code> 测试响应</li>
+                </ol>
+            </div>
+
+            <h2>3. Obsidian 插件安装</h2>
+
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-badge">1</span>
+                    <h4>打开 Obsidian 设置</h4>
+                </div>
+                <ol>
+                    <li>打开 Obsidian 应用</li>
+                    <li>点击左下角 <strong>设置</strong> → <strong>社区插件</strong></li>
+                    <li>如果没有开启社区插件，点击 <strong>了解社区插件</strong> 并开启</li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-badge">2</span>
+                    <h4>安装 Templater</h4>
+                </div>
+                <ol>
+                    <li>在社区插件市场搜索 <code>Templater</code></li>
+                    <li>点击 <strong>安装</strong></li>
+                    <li>安装完成后点击 <strong>启用</strong></li>
+                    <li>点击 <strong>Templater 设置</strong></li>
+                    <li>设置 <strong>模板文件夹</strong> 为 <code>05-Templates</code></li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-badge">3</span>
+                    <h4>安装 Obsidian Git</h4>
+                </div>
+                <ol>
+                    <li>搜索 <code>Obsidian Git</code></li>
+                    <li>安装并启用</li>
+                    <li>建议开启 <strong>5分钟自动备份</strong></li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-badge">4</span>
+                    <h4>安装 Dataview</h4>
+                </div>
+                <ol>
+                    <li>搜索 <code>Dataview</code></li>
+                    <li>安装并启用</li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <span class="step-badge">5</span>
+                    <h4>测试模板</h4>
+                </div>
+                <ol>
+                    <li>按 <code>Ctrl+N</code> 创建新文件</li>
+                    <li>输入 <code>&lt;% tp.date.now("YYYY-MM-DD") %&gt;</code></li>
+                    <li>保存后应自动转换为当前日期</li>
+                </ol>
+            </div>
+
+            <h2>快速启动命令汇总</h2>
+            <pre><code>:: 启动飞书机器人
+cd D:\project\cc-p\feishu-bot
+npm start
+
+:: 启动后访问测试
+http://localhost:3000/health
+
+:: 股票分析测试 (需先安装依赖)
+cd D:\project\cc-p\stock-analysis
+pip install -r requirements.txt
+python scripts/analyze.py 000001
+
+:: Creo 尺寸提取测试 (需先安装依赖)
+cd D:\project\cc-p\creo-tools
+pip install -r requirements.txt
+python scripts/extract_dims.py model.step</code></pre>
+
+            <div class="info">
+                <strong>项目结构：</strong>
+                <pre><code>D:\project\cc-p\
+├── feishu-bot/         # 飞书机器人
+├── creo-tools/         # Creo 审图辅助
+├── stock-analysis/     # 股票分析工具
+└── vault/              # Obsidian 知识库
+    ├── 03-Research/    # 设计规范
+    ├── 04-Stock/       # 股票分析
+    └── 05-Templates/   # 模板库</code></pre>
+            </div>
+        </div>
+
+        <footer>
+            Claude Code + Obsidian 产品经理工作台 · 配置指南 · 2026-06-02
+        </footer>
+    </div>
+</body>
+</html>
